@@ -5,6 +5,7 @@ import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
@@ -43,6 +44,7 @@ import androidx.appcompat.view.ContextThemeWrapper;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.preference.PreferenceManager;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -141,7 +143,15 @@ public class EditBillFragment extends Fragment {
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        View form;
+        if(prefs.getBoolean(getActivity().getString(R.string.pref_key_use_two_column_bill_edit),false)) {
+            form = inflater.inflate(R.layout.activity_edit_bill_form_two, null, false);
+        } else {
+            form = inflater.inflate(R.layout.activity_edit_bill_form, null, false);
+        }
         View view = inflater.inflate(R.layout.activity_edit_bill, container, false);
+        ((LinearLayout)view).addView(form);
         Toolbar toolbar = view.findViewById(R.id.toolbar);
         ((AppCompatActivity) getActivity()).setSupportActionBar(toolbar);
         if (bill.getId() == 0) {

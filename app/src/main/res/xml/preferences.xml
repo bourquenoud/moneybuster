@@ -30,6 +30,13 @@
         app:colorShape="circle"
         app:showDialog="false" />
 
+        <CheckBoxPreference
+            android:icon="@drawable/ic_view_column_grey_24dp"
+            android:key="@string/pref_key_use_two_column_bill_edit"
+            android:title="@string/settings_use_two_column_bill_edit_title"
+            android:defaultValue="false"
+            android:summary="@string/settings_use_two_column_bill_edit_subtitle" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
