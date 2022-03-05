@@ -229,6 +229,8 @@
     <string name="settings_cert_reset_toast">All custom certificates have been cleared</string>
     <string name="settings_use_server_color_title">Use server color</string>
     <string name="settings_use_server_color_subtitle">Get server color when syncing and use it as main app color</string>
+    <string name="settings_use_two_column_bill_edit_title">Use two column bill edit layout</string>
+    <string name="settings_use_two_column_bill_edit_subtitle">Switch between one or two columns bill edit layout</string>
     <string name="settings_periodical_sync_summary">Synchronize all projects periodically</string>
     <string name="settings_periodical_sync_title">Background sync</string>
     <string name="settings_sync_interval_long">How often is the background sync triggered (minutes)</string>
@@ -375,6 +377,7 @@
     <string name="pref_key_server_color" translatable="false">serverColor</string>
     <string name="pref_key_avatar" translatable="false">ncAvatar</string>
     <string name="pref_key_use_server_color" translatable="false">useServerColor</string>
+    <string name="pref_key_use_two_column_bill_edit" translatable="false">useTwoColumnBillEdit</string>
     <string name="pref_key_offline_mode" translatable="false">offlineMode</string>
     <string name="pref_key_show_nextcloud_settings" translatable="false">showNextcloudSettings</string>
     <string name="pref_key_nextcloud_account_settings" translatable="false">nextcloudAccountSettings</string>
