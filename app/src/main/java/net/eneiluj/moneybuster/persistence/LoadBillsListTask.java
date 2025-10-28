@@ -64,7 +64,7 @@ public class LoadBillsListTask extends AsyncTask<Void, Void, List<Item>> {
             &&  !searchQuery.toString().startsWith("-") && !searchQuery.toString().startsWith("@")
         ) {
             SpannableString spannableString = new SpannableString(dbBill.getWhat());
-            Matcher matcher = Pattern.compile("(" + searchQuery + ")", Pattern.CASE_INSENSITIVE).matcher(spannableString);
+            Matcher matcher = Pattern.compile("(" + searchQuery + ")", Pattern.CASE_INSENSITIVE | Pattern.LITERAL).matcher(spannableString);
             while (matcher.find()) {
                 spannableString.setSpan(
                         new ForegroundColorSpan(
