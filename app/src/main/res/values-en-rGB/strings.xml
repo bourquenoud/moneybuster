@@ -318,7 +318,7 @@
   <string name="error_invalid_project_remote_id">Invalid project ID/name</string>
   <string name="error_invalid_project_password">Project password must not be empty</string>
   <string name="error_invalid_project_name">Invalid project title</string>
-  <string name="error_invalid_bill_what">Invalid bill name</string>
+  <string name="error_invalid_bill_what">Invalid bill name; no comma allowed</string>
   <string name="error_invalid_bill_date">Invalid bill date</string>
   <string name="error_invalid_bill_amount">Invalid bill amount</string>
   <string name="error_invalid_bill_payerid">Bill should have a payer</string>
