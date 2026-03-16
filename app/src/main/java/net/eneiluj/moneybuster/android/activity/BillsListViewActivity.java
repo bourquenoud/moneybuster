@@ -190,6 +190,8 @@ public class BillsListViewActivity
 
     private final ProjectDrawerAdapter projectAdapter = new ProjectDrawerAdapter(this);
 
+    private AsyncTask billsListTaskExecutor = null;
+
     private ItemAdapter adapter = null;
     private NavigationAdapter adapterMembers;
     private NavigationAdapter.NavigationItem itemAll;
@@ -1559,7 +1561,13 @@ public class BillsListViewActivity
                 }
             }
         };
-        new LoadBillsListTask(getApplicationContext(), callback, navigationSelection, query, projId).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
+
+        if (this.billsListTaskExecutor != null) {
+            this.billsListTaskExecutor.cancel(false);
+        }
+
+        this.billsListTaskExecutor = new LoadBillsListTask(getApplicationContext(), callback, navigationSelection, query, projId).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
+
         new LoadMembersTask().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
     }
 
